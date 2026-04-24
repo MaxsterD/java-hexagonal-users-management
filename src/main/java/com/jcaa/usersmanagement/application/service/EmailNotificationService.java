@@ -83,7 +83,7 @@ public final class EmailNotificationService {
         TOKEN_STATUS, user.getStatus().name());
   }
 
-  private static String loadTemplate(final String templateName) {
+  private String loadTemplate(final String templateName) {
     final String path = TEMPLATE_DIR + templateName;
     try (InputStream inputStream = openResourceStream(path)) {
       if (inputStream == null) {
@@ -96,7 +96,7 @@ public final class EmailNotificationService {
     }
   }
 
-  private static InputStream openResourceStream(final String path) {
-    return EmailNotificationService.class.getResourceAsStream(path);
+  InputStream openResourceStream(final String path) {
+    return getClass().getResourceAsStream(path);
   }
 }
